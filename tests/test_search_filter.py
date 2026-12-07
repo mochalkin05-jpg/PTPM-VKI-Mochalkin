@@ -1,3 +1,4 @@
+import os
 import unittest
 
 from selenium import webdriver
@@ -8,7 +9,8 @@ from src.pages.search_filter import SearchFilterPage
 class SearchFilterTests(unittest.TestCase):
     def setUp(self):
         options = webdriver.ChromeOptions()
-        options.add_argument("--headless=new")
+        if os.environ.get("HEADLESS") == "1":
+            options.add_argument("--headless=new")
         self.driver = webdriver.Chrome(options=options)
         try:
             self.page = SearchFilterPage(self.driver)
@@ -49,7 +51,7 @@ class SearchFilterTests(unittest.TestCase):
         self.assertEqual(self.page.payees(), ["InternetBill"])
 
     def test_unknown_payee_has_no_results(self):
-        self.page.filter_payee("Нет такого получателя")
+        self.page.filter_payee("РќРµС‚ С‚Р°РєРѕРіРѕ РїРѕР»СѓС‡Р°С‚РµР»СЏ")
         self.assertEqual(self.page.payees(), [])
 
     def test_expenditure_filter_ignores_case(self):

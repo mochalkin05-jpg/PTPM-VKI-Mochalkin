@@ -2,14 +2,20 @@
 
 В `src/my_project.py` находится метод проверки email из ЛР1 (ветка `lab1-logging`), в `src/delivery_service.py` — расчёт доставки по учебному модулю. Каждый модуль имеет свой файл в `tests/`. Отчёт `Отчет_ЛР2_Мочалкин.docx` сравнивает результаты до и после исправлений.
 
-## Запуск на Windows
+## Запуск в Windows Git Bash
 
-Из корня клонированной ветки в Git Bash выполните команды ниже. Вместо активации окружения можно выбрать `.venv/Scripts/python.exe` интерпретатором проекта в PyCharm.
+Откройте корень проекта. Команда `python --version` должна показать Python 3.13.x.
 
 ```bash
-python -m venv .venv
-source .venv/Scripts/activate
+python -m venv venv && source venv/Scripts/activate
+pip install -r requirements.txt
 python -m unittest discover -s tests -v
+```
+
+Из активированного окружения пересоздать его с нуля можно одной командой:
+
+```bash
+deactivate && rm -rf venv && python -m venv venv && source venv/Scripts/activate && pip install -r requirements.txt
 ```
 
 ## На защите
@@ -18,3 +24,4 @@ python -m unittest discover -s tests -v
 - Весовые границы 5 и 20 кг проверены отдельно от надбавок за тип посылки.
 - Восстановленные допущения тарифа: экспресс удваивает цену, каждые начатые 500 км занимают сутки, половина срока округляется вверх.
 - На исходном модуле доставки 15 из 25 тестов прошли; после исправлений прошли все 25. Для email результат вырос с 16 до 24 из 24.
+- Некорректный ввод доставки возвращает пару со стоимостью −1 и нулевой датой.
